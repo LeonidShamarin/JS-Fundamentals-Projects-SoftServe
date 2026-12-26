@@ -1,15 +1,3 @@
-//робота з сервером
-const postData = async (url, data) => {
-  let res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: data,
-  });
-
-  return await res.json();
-};
 //ф-ція отримання ресурсів
 async function getResource(url) {
   let res = await fetch(url);
@@ -21,5 +9,4 @@ async function getResource(url) {
   return await res.json();
 }
 
-export { postData };
 export { getResource };

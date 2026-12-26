@@ -12,7 +12,9 @@ document.addEventListener("DOMContentLoaded", function () {
   
   tabs(".tabheader__item", ".tabcontent", ".tabheader__items", "tabheader__item_active");
   modal('[data-modal]', '.modal', modalTimerId);
-  timer(".timer", "2023-06-23");
+  // Акція діє до кінця поточного місяця, тому таймер ніколи не застаріває.
+  const now = new Date();
+  timer(".timer", new Date(now.getFullYear(), now.getMonth() + 1, 1));
   cards();
   calc();
   forms("form", modalTimerId);

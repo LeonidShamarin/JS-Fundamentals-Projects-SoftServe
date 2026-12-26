@@ -2,11 +2,11 @@
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
-/***/ "./js/modules/calc.js":
+/***/ "./js/modules/calc.js"
 /*!****************************!*\
   !*** ./js/modules/calc.js ***!
   \****************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
@@ -125,13 +125,13 @@ function calc() {
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (calc);
 
 
-/***/ }),
+/***/ },
 
-/***/ "./js/modules/cards.js":
+/***/ "./js/modules/cards.js"
 /*!*****************************!*\
   !*** ./js/modules/cards.js ***!
   \*****************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
@@ -170,7 +170,7 @@ function cards() {
       }
 
       element.innerHTML = `
-                <img src=${this.src} alt=${this.alt}>
+                <img src="${this.src}" alt="${this.alt}">
                 <h3 class="menu__item-subtitle">${this.title}</h3>
                 <div class="menu__item-descr">${this.descr}</div>
                 <div class="menu__item-divider"></div>
@@ -183,10 +183,10 @@ function cards() {
     }
   }
 
-  // за допомогою сервера получаєм запит який містить меню , масив з об'єктами
-  (0,_services_services__WEBPACK_IMPORTED_MODULE_0__.getResource)(" http://localhost:3000/menu").then((data) => {
+  // меню лежить у db.json поруч зі сторінкою, окремий сервер не потрібен
+  (0,_services_services__WEBPACK_IMPORTED_MODULE_0__.getResource)("db.json").then(({ menu }) => {
     //деструктуризація
-    data.forEach(({ img, altimg, title, descr, price }) => {
+    menu.forEach(({ img, altimg, title, descr, price }) => {
       new MenuCard(
         img,
         altimg,
@@ -196,59 +196,33 @@ function cards() {
         ".menu .container "
       ).render();
     });
-  });
+  }).catch((error) => console.error(error));
 
-  // getResource('http://localhost:3000/menu')
-  //     .then(data => createCard(data));
-
-  // function createCard(data) {
-  //     data.forEach(({img, altimg, title, descr, price}) => {
-  //         const element = document.createElement('div');
-
-  //         element.classList.add("menu__item");
-
-  //         element.innerHTML = `
-  //             <img src=${img} alt=${altimg}>
-  //             <h3 class="menu__item-subtitle">${title}</h3>
-  //             <div class="menu__item-descr">${descr}</div>
-  //             <div class="menu__item-divider"></div>
-  //             <div class="menu__item-price">
-  //                 <div class="menu__item-cost">Ціна:</div>
-  //                 <div class="menu__item-total"><span>${price}</span> грн/день</div>
-  //             </div>
-  //         `;
-  //         document.querySelector(".menu .container").append(element);
-  //     });
-  // }
 }
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (cards);
 
 
-/***/ }),
+/***/ },
 
-/***/ "./js/modules/forms.js":
+/***/ "./js/modules/forms.js"
 /*!*****************************!*\
   !*** ./js/modules/forms.js ***!
   \*****************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var _modal__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./modal */ "./js/modules/modal.js");
-/* harmony import */ var _services_services__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../services/services */ "./js/services/services.js");
-
 
 function forms(formSelector,modalTimerId) {
     // Forms
 
     const forms = document.querySelectorAll(formSelector);
     const message = {
-        loading: "img/form/spinner.svg",
-        success: "Дякую! Скоро ми з вами зв'яжемося",
-        failure: "Щось пішло не так...",
+        success: "Дякую! Це демо-сайт, тому заявка нікуди не відправлена",
     };
 
     forms.forEach(item => {
@@ -261,29 +235,10 @@ function forms(formSelector,modalTimerId) {
         form.addEventListener('submit', (e) => {
             e.preventDefault();
 
-            let statusMessage = document.createElement('img');
-            statusMessage.src = message.loading;
-            statusMessage.style.cssText = `
-                display: block;
-                margin: 0 auto;
-            `;
-            form.insertAdjacentElement('afterend', statusMessage);
-        
-            const formData = new FormData(form);
- //Трансформація в json формат
-            const json = JSON.stringify(Object.fromEntries(formData.entries()));
- //говорим що будем звертатись до такого серверу
-      //  http://localhost:3000/requests - з терміналу json server показав
-            (0,_services_services__WEBPACK_IMPORTED_MODULE_1__.postData)('http://localhost:3000/requests', json)
-            .then(data => {
-                console.log(data);
-                showThanksModal(message.success);
-                statusMessage.remove();
-            }).catch(() => {
-                showThanksModal(message.failure);
-            }).finally(() => {
-                form.reset();
-            });
+            // Навчальний макет без сервера: дані форми нікуди не відправляються,
+            // і повідомлення каже про це прямо.
+            showThanksModal(message.success);
+            form.reset();
         });
     }
 
@@ -309,28 +264,24 @@ function forms(formSelector,modalTimerId) {
             (0,_modal__WEBPACK_IMPORTED_MODULE_0__.closeModal)(".modal");
         }, 4000);
     }
-    // fetch("http://localhost:3000/menu")
-    // .then((data) => data.json())
-    // .then((res) => console.log(res));
-      //! json-server db.json - команда запустити json server
 }
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (forms);
 
 
-/***/ }),
+/***/ },
 
-/***/ "./js/modules/modal.js":
+/***/ "./js/modules/modal.js"
 /*!*****************************!*\
   !*** ./js/modules/modal.js ***!
   \*****************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "closeModal": () => (/* binding */ closeModal),
+/* harmony export */   closeModal: () => (/* binding */ closeModal),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
-/* harmony export */   "openModal": () => (/* binding */ openModal)
+/* harmony export */   openModal: () => (/* binding */ openModal)
 /* harmony export */ });
 function closeModal(modalSelector) {
   const modal = document.querySelector(modalSelector);
@@ -346,9 +297,6 @@ function openModal(modalSelector, modalTimerId) {
   modal.classList.add("show");
   modal.classList.remove("hide");
   document.body.style.overflow = "hidden";
-  //!
-  console.log(modalTimerId);
-  //!
   if (modalTimerId) {
     clearInterval(modalTimerId);
   }
@@ -396,13 +344,13 @@ function modal(triggerSelector, modalSelector, modalTimerId ) {
 
 
 
-/***/ }),
+/***/ },
 
-/***/ "./js/modules/slider.js":
+/***/ "./js/modules/slider.js"
 /*!******************************!*\
   !*** ./js/modules/slider.js ***!
   \******************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
@@ -421,7 +369,7 @@ function slider({container, slide, nextArrow, prevArrow, totalCounter, currentCo
     total = document.querySelector(totalCounter),
     current = document.querySelector(currentCounter),
     slidesWrapper = document.querySelector(wrapper),
-    width = window.getComputedStyle(slidesWrapper).width,
+    width = slidesWrapper.clientWidth + 'px',
     slidesField = document.querySelector(field);
     if (slides.length < 10) {
         total.textContent = `0${slides.length}`;
@@ -563,13 +511,13 @@ function slider({container, slide, nextArrow, prevArrow, totalCounter, currentCo
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (slider);
 
 
-/***/ }),
+/***/ },
 
-/***/ "./js/modules/tabs.js":
+/***/ "./js/modules/tabs.js"
 /*!****************************!*\
   !*** ./js/modules/tabs.js ***!
   \****************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
@@ -618,13 +566,13 @@ function tabs(tabsSelector, tabsContentSelector, tabsParentSelector, activeClass
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (tabs);
 
-/***/ }),
+/***/ },
 
-/***/ "./js/modules/timer.js":
+/***/ "./js/modules/timer.js"
 /*!*****************************!*\
   !*** ./js/modules/timer.js ***!
   \*****************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
@@ -688,31 +636,18 @@ function timer(id,deadline) {
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (timer);
 
 
-/***/ }),
+/***/ },
 
-/***/ "./js/services/services.js":
+/***/ "./js/services/services.js"
 /*!*********************************!*\
   !*** ./js/services/services.js ***!
   \*********************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "getResource": () => (/* binding */ getResource),
-/* harmony export */   "postData": () => (/* binding */ postData)
+/* harmony export */   getResource: () => (/* binding */ getResource)
 /* harmony export */ });
-//робота з сервером
-const postData = async (url, data) => {
-  let res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: data,
-  });
-
-  return await res.json();
-};
 //ф-ція отримання ресурсів
 async function getResource(url) {
   let res = await fetch(url);
@@ -727,8 +662,7 @@ async function getResource(url) {
 
 
 
-
-/***/ })
+/***/ }
 
 /******/ 	});
 /************************************************************************/
@@ -750,6 +684,12 @@ async function getResource(url) {
 /******/ 		};
 /******/ 	
 /******/ 		// Execute the module function
+/******/ 		if (!(moduleId in __webpack_modules__)) {
+/******/ 			delete __webpack_module_cache__[moduleId];
+/******/ 			var e = new Error("Cannot find module '" + moduleId + "'");
+/******/ 			e.code = 'MODULE_NOT_FOUND';
+/******/ 			throw e;
+/******/ 		}
 /******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
 /******/ 	
 /******/ 		// Return the exports of the module
@@ -758,36 +698,25 @@ async function getResource(url) {
 /******/ 	
 /************************************************************************/
 /******/ 	/* webpack/runtime/define property getters */
-/******/ 	(() => {
-/******/ 		// define getter functions for harmony exports
-/******/ 		__webpack_require__.d = (exports, definition) => {
-/******/ 			for(var key in definition) {
-/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 				}
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		for(var key in definition) {
+/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
 /******/ 			}
-/******/ 		};
-/******/ 	})();
+/******/ 		}
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	(() => {
-/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
-/******/ 	})();
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop));
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
-/******/ 	(() => {
-/******/ 		// define __esModule on exports
-/******/ 		__webpack_require__.r = (exports) => {
-/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
-/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 			}
-/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 		};
-/******/ 	})();
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => (Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } }));
 /******/ 	
 /************************************************************************/
-var __webpack_exports__ = {};
-// This entry need to be wrapped in an IIFE because it need to be isolated against other modules in the chunk.
+let __webpack_exports__ = {};
+// This entry needs to be wrapped in an IIFE because it needs to be isolated against other modules in the chunk.
 (() => {
 /*!**********************!*\
   !*** ./js/script.js ***!
@@ -814,7 +743,9 @@ document.addEventListener("DOMContentLoaded", function () {
   
   (0,_modules_tabs__WEBPACK_IMPORTED_MODULE_0__["default"])(".tabheader__item", ".tabcontent", ".tabheader__items", "tabheader__item_active");
   (0,_modules_modal__WEBPACK_IMPORTED_MODULE_1__["default"])('[data-modal]', '.modal', modalTimerId);
-  (0,_modules_timer__WEBPACK_IMPORTED_MODULE_2__["default"])(".timer", "2023-06-23");
+  // Акція діє до кінця поточного місяця, тому таймер ніколи не застаріває.
+  const now = new Date();
+  (0,_modules_timer__WEBPACK_IMPORTED_MODULE_2__["default"])(".timer", new Date(now.getFullYear(), now.getMonth() + 1, 1));
   (0,_modules_cards__WEBPACK_IMPORTED_MODULE_3__["default"])();
   (0,_modules_calc__WEBPACK_IMPORTED_MODULE_4__["default"])();
   (0,_modules_forms__WEBPACK_IMPORTED_MODULE_5__["default"])("form", modalTimerId);

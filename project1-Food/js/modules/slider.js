@@ -11,7 +11,7 @@ function slider({container, slide, nextArrow, prevArrow, totalCounter, currentCo
     total = document.querySelector(totalCounter),
     current = document.querySelector(currentCounter),
     slidesWrapper = document.querySelector(wrapper),
-    width = window.getComputedStyle(slidesWrapper).width,
+    width = slidesWrapper.clientWidth + 'px',
     slidesField = document.querySelector(field);
     if (slides.length < 10) {
         total.textContent = `0${slides.length}`;

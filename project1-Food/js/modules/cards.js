@@ -30,7 +30,7 @@ function cards() {
       }
 
       element.innerHTML = `
-                <img src=${this.src} alt=${this.alt}>
+                <img src="${this.src}" alt="${this.alt}">
                 <h3 class="menu__item-subtitle">${this.title}</h3>
                 <div class="menu__item-descr">${this.descr}</div>
                 <div class="menu__item-divider"></div>
@@ -43,10 +43,10 @@ function cards() {
     }
   }
 
-  // за допомогою сервера получаєм запит який містить меню , масив з об'єктами
-  getResource(" http://localhost:3000/menu").then((data) => {
+  // меню лежить у db.json поруч зі сторінкою, окремий сервер не потрібен
+  getResource("db.json").then(({ menu }) => {
     //деструктуризація
-    data.forEach(({ img, altimg, title, descr, price }) => {
+    menu.forEach(({ img, altimg, title, descr, price }) => {
       new MenuCard(
         img,
         altimg,
@@ -56,30 +56,8 @@ function cards() {
         ".menu .container "
       ).render();
     });
-  });
+  }).catch((error) => console.error(error));
 
-  // getResource('http://localhost:3000/menu')
-  //     .then(data => createCard(data));
-
-  // function createCard(data) {
-  //     data.forEach(({img, altimg, title, descr, price}) => {
-  //         const element = document.createElement('div');
-
-  //         element.classList.add("menu__item");
-
-  //         element.innerHTML = `
-  //             <img src=${img} alt=${altimg}>
-  //             <h3 class="menu__item-subtitle">${title}</h3>
-  //             <div class="menu__item-descr">${descr}</div>
-  //             <div class="menu__item-divider"></div>
-  //             <div class="menu__item-price">
-  //                 <div class="menu__item-cost">Ціна:</div>
-  //                 <div class="menu__item-total"><span>${price}</span> грн/день</div>
-  //             </div>
-  //         `;
-  //         document.querySelector(".menu .container").append(element);
-  //     });
-  // }
 }
 
 export default cards;
