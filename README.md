@@ -8,9 +8,7 @@ with its own build.
 | `project1-Food/` | **Healthy Food Delivery** — a meal-delivery page: a calorie calculator, a menu loaded from a JSON API, tabbed offers, a slider, modal order forms and a promotion countdown | https://fitnessmenu.netlify.app |
 | `project2-window/` | **Balcony Glazing Systems** — a glazing company page: tabbed galleries, a size calculator and a multi-step order form | https://windowssystem.netlify.app |
 
-`project2-window` also lives on its own in
-[JS-Fundamentals-Project2-softserve](https://github.com/LeonidShamarin/JS-Fundamentals-Project2-softserve),
-which is the copy that gets deployed.
+The deployed copy of `project2-window` is built from a separate private repository.
 
 ## project1-Food
 
