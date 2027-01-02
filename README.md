@@ -1,14 +1,14 @@
 **English** | [Українська](README.uk.md)
 
-# JS Fundamentals — two landing pages
+# JS Fundamentals - two landing pages
 
 Two course projects written in vanilla JavaScript, each a complete landing page
 with its own build.
 
 | | Project | Live |
 |---|---|---|
-| `project1-Food/` | **Healthy Food Delivery** — a meal-delivery page: a calorie calculator, a menu loaded from a JSON API, tabbed offers, a slider, modal order forms and a promotion countdown | https://fitnessmenu.netlify.app |
-| `project2-window/` | **Balcony Glazing Systems** — a glazing company page: tabbed galleries, a size calculator and a multi-step order form | https://windowssystem.netlify.app |
+| `project1-Food/` | **Healthy Food Delivery** - a meal-delivery page: a calorie calculator, a menu loaded from a JSON API, tabbed offers, a slider, modal order forms and a promotion countdown | https://fitnessmenu.netlify.app |
+| `project2-window/` | **Balcony Glazing Systems** - a glazing company page: tabbed galleries, a size calculator and a multi-step order form | https://windowssystem.netlify.app |
 
 The deployed copy of `project2-window` is built from a separate private repository.
 
@@ -36,23 +36,19 @@ Running it:
 
 ```
 npm install
-npx json-server --watch db.json   # menu API on :3000
 npx webpack                       # builds js/bundle.js
 # then serve the folder, e.g. npx serve .
 ```
 
 ## Worth knowing before touching it
 
-- **The menu API is hard-coded to `http://localhost:3000/menu`** in
-  `js/modules/cards.js`. Nothing is listening there on the deployed site, and a
-  plain-http request from an https page is blocked as mixed content anyway, so
-  the menu section stays empty online — the page is deployed as a layout demo.
-  Change that URL to bring the menu back.
+- **The menu is read from `project1-Food/db.json`**, a static file next to the page
+  (`js/modules/cards.js`), so it works online without a separate server.
 - **The forms post to `server.php`.** The file is in the repository, but static
   hosting never executes PHP, so nothing is delivered in production.
 - The `db.json` in the repository root is the json-server sample file
   (`posts`/`comments`/`profile`); the one the page actually uses is
   `project1-Food/db.json`.
-- `js/bundle.js` is committed — the deploy is a manual upload of the folder,
+- `js/bundle.js` is committed - the deploy is a manual upload of the folder,
   there is no CI here.
 - Interface text is in Ukrainian.
