@@ -1,3 +1,5 @@
+**English** | [Українська](README.uk.md)
+
 # JS Fundamentals — two landing pages
 
 Two course projects written in vanilla JavaScript, each a complete landing page
